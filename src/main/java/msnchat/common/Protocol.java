@@ -1,4 +1,7 @@
 package msnchat.common;
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class Protocol {
     public static final int PORT = 4711;
@@ -10,4 +13,19 @@ public class Protocol {
     private Protocol() {
 
     }
+    public static List<String> split(String line, int limit) {
+        List<String> parts = new ArrayList<>();
+        int start = 0;
+        while (limit == NO_LIMIT || parts.size() < limit - 1) {
+            int end = line.indexOf(SEPARATOR, start);
+            if (end < 0) {
+                break;
+            }
+            parts.add(line.substring(start, end));
+            start = end + 1;
+        }
+        parts.add(line.substring(start));
+        return parts;
+    }
+
 }

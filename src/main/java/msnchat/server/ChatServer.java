@@ -35,10 +35,13 @@ public class ChatServer {
         handler.setName(name);
         clients.add(handler);
         handler.send(Protocol.LOGIN_OK);
+        sendUserList();
     }
 
     void logout(ClientHandler handler) {
-        clients.remove(handler);
+        if (clients.remove(handler)) {
+            sendUserList();
+        }
     }
 
     private ClientHandler find(String name) {
@@ -48,5 +51,19 @@ public class ChatServer {
             }
         }
         return null;
+    }
+
+    private void sendUserList() {
+        String line = Protocol.USERS;
+        for (ClientHandler client : clients) {
+            line += Protocol.SEPARATOR + client.getName();
+        }
+        broadcast(line);
+    }
+
+    private void broadcast(String line) {
+        for (ClientHandler client : new ArrayList<>(clients)) {
+            client.send(line);
+        }
     }
 }

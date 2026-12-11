@@ -1,11 +1,14 @@
 package msnchat.server;
 
+import msnchat.common.Protocol;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.Socket;
+import java.util.List;
 
 public class ClientHandler implements Runnable {
     private final Socket socket;
@@ -40,11 +43,30 @@ public class ClientHandler implements Runnable {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
              BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()))) {
             out = writer;
-            String line;
-            while ((line = in.readLine()) != null) {
+            if (login(in)) {
+                String line;
+                while ((line = in.readLine()) != null) {
+                }
             }
         } catch (IOException e) {
             System.out.println("Connection to " + name + " lost");
+        } finally {
+            server.logout(this);
+        }
+    }
+
+    private boolean login(BufferedReader in) throws IOException {
+        String line = in.readLine();
+        if (line == null) {
+            return false;
+        }
+        List<String> parts = Protocol.split(line, 2);
+        try {
+            server.login(this, parts.get(1));
+            return true;
+        } catch (NameTakenException e) {
+            send(Protocol.LOGIN_FAILED + Protocol.SEPARATOR + e.getMessage());
+            return false;
         }
     }
 }

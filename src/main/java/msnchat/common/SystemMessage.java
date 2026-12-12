@@ -14,7 +14,7 @@ public class SystemMessage extends Message {
 
     @Override
     public String toProtocolLine() {
-        return "SYS;" + time + ";" + text;
+        return Protocol.SYSTEM + Protocol.SEPARATOR + time + Protocol.SEPARATOR + text;
     }
 
     @Override

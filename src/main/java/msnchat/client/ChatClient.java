@@ -20,4 +20,14 @@ public class ChatClient {
         out.write(line + "\n");
         out.flush();
     }
+    public String readLine() throws IOException {
+        return in.readLine();
+    }
+    public void close() {
+        try {
+            socket.close();
+        } catch (IOException e) {
+            System.out.println("Closing the connection failed");
+        }
+    }
 }

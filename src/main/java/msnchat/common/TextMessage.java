@@ -18,7 +18,8 @@ public class TextMessage extends Message {
 
     @Override
     public String toProtocolLine() {
-        return "MSG;" + sender + ";" + receiver + ";" + time + ";" + text;
+        return Protocol.MESSAGE + Protocol.SEPARATOR + sender + Protocol.SEPARATOR
+                + receiver + Protocol.SEPARATOR + time + Protocol.SEPARATOR + text;
     }
 
     @Override

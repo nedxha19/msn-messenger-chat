@@ -2,6 +2,8 @@ package msnchat.common;
 
 import java.util.Date;
 import java.util.List;
+import java.text.SimpleDateFormat;
+
 
 public abstract class Message {
     protected final String time;
@@ -11,7 +13,7 @@ public abstract class Message {
     }
 
     protected static String now() {
-        return new Date().toString();
+        return new SimpleDateFormat("HH:mm:ss").format(new Date());
     }
 
     public abstract String toProtocolLine();

@@ -53,10 +53,12 @@ public class ChatView extends BorderPane {
     }
 
     private void showUsers(String line) {
+        String selected = usersView.getSelectionModel().getSelectedItem();
         List<String> parts = Protocol.split(line, Protocol.NO_LIMIT);
         users.clear();
         for (int i = 1; i < parts.size(); i++) {
             users.add(parts.get(i));
         }
+        usersView.getSelectionModel().select(selected);
     }
 }

@@ -1,6 +1,7 @@
 package msnchat.server;
 
 import msnchat.common.Protocol;
+import msnchat.common.SystemMessage;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -10,6 +11,7 @@ import java.util.List;
 
 public class ChatServer {
     private final List<ClientHandler> clients = new ArrayList<>();
+    private final ServerLog log = new ServerLog("server.log");
 
     public static void main(String[] args) {
         new ChatServer().run();
@@ -18,6 +20,7 @@ public class ChatServer {
     private void run() {
         try (ServerSocket serverSocket = new ServerSocket(Protocol.PORT)) {
             System.out.println("Server started at " + Protocol.PORT);
+            log.write(new SystemMessage("Server gestartet auf Port " + Protocol.PORT).toString());
             while (true) {
                 Socket socket = serverSocket.accept();
                 System.out.println("Client connected");
@@ -36,11 +39,13 @@ public class ChatServer {
         clients.add(handler);
         handler.send(Protocol.LOGIN_OK);
         sendUserList();
+        log.write(new SystemMessage(name + " hat sich angemeldet").toString());
     }
 
     void logout(ClientHandler handler) {
         if (clients.remove(handler)) {
             sendUserList();
+            log.write(new SystemMessage(handler.getName() + " hat sich abgemeldet").toString());
         }
     }
 

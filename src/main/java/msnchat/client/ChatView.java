@@ -6,6 +6,11 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.application.Platform;
+import msnchat.common.Protocol;
+import java.io.IOException;
+import java.util.List;
+
 public class ChatView extends BorderPane {
     private final ChatClient client;
     private final ObservableList<String> users = FXCollections.observableArrayList();
@@ -20,5 +25,38 @@ public class ChatView extends BorderPane {
         messagesView.setItems(messages); setLeft(usersView);
         setCenter(messagesView);
         setBottom(new HBox(messageField, sendButton));
+        startReceiving();
+    }
+
+    private void startReceiving() {
+        Runnable runnable = () -> {
+            try {
+                String line;
+                while ((line = client.readLine()) != null) {
+                    String received = line;
+                    Platform.runLater(() -> handle(received));
+                }
+            } catch (IOException e) {
+                System.out.println("Connection to the server lost");
+            }
+        };
+        Thread thread = new Thread(runnable);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void handle(String line) {
+        String type = Protocol.split(line, 2).get(0);
+        if (type.equals(Protocol.USERS)) {
+            showUsers(line);
+        }
+    }
+
+    private void showUsers(String line) {
+        List<String> parts = Protocol.split(line, Protocol.NO_LIMIT);
+        users.clear();
+        for (int i = 1; i < parts.size(); i++) {
+            users.add(parts.get(i));
+        }
     }
 }

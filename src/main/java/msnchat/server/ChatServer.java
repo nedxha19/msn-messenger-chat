@@ -48,6 +48,14 @@ public class ChatServer {
             log.write(new SystemMessage(handler.getName() + " hat sich abgemeldet").toString());
         }
     }
+    void forward(ClientHandler sender, String receiverName, String text) {
+        ClientHandler receiver = find(receiverName);
+        if (receiver == null) {
+            sender.send(new SystemMessage(receiverName + " ist nicht online").toProtocolLine());
+            return;
+        }
+    }
+
 
     private ClientHandler find(String name) {
         for (ClientHandler client : clients) {

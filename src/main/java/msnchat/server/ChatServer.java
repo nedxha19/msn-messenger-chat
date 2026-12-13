@@ -53,12 +53,15 @@ public class ChatServer {
     void forward(ClientHandler sender, String receiverName, String text) {
         ClientHandler receiver = find(receiverName);
         if (receiver == null) {
-            ender.send(new SystemMessage(receiverName + " ist nicht online").toProtocolLine());
+            sender.send(new SystemMessage(receiverName + " ist nicht online").toProtocolLine());
             return;
         }
         TextMessage message = new TextMessage(sender.getName(), receiverName, text);
         log.write(message.toString());
         receiver.send(message.toProtocolLine());
+        if (receiver != sender) {
+            sender.send(message.toProtocolLine());
+        }
     }
 
 

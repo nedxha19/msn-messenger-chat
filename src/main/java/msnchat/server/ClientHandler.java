@@ -2,6 +2,7 @@ package msnchat.server;
 
 import msnchat.common.Protocol;
 import msnchat.common.ProtocolException;
+import msnchat.common.SystemMessage;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -47,6 +48,11 @@ public class ClientHandler implements Runnable {
             if (login(in)) {
                 String line;
                 while ((line = in.readLine()) != null) {
+                    try {
+                        handle(line);
+                    } catch (ProtocolException e) {
+                        send(new SystemMessage(e.getMessage()).toProtocolLine());
+                    }
                 }
             }
         } catch (IOException e) {

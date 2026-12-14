@@ -81,7 +81,7 @@ public class ClientHandler implements Runnable {
     }
 
     private boolean isValidName(List<String> parts) {
-        return parts.size() == 2 && !parts.get(1).isEmpty();
+        return parts.size() == 2 && !parts.get(1).isEmpty() && parts.get(1).indexOf(' ') < 0;
     }
 
     private void handle(String line) throws ProtocolException {

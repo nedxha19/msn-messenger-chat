@@ -1,6 +1,8 @@
 package msnchat.server;
 
 import msnchat.common.Protocol;
+import msnchat.common.ProtocolException;
+import msnchat.common.SystemMessage;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -46,6 +48,11 @@ public class ClientHandler implements Runnable {
             if (login(in)) {
                 String line;
                 while ((line = in.readLine()) != null) {
+                    try {
+                        handle(line);
+                    } catch (ProtocolException e) {
+                        send(new SystemMessage(e.getMessage()).toProtocolLine());
+                    }
                 }
             }
         } catch (IOException e) {
@@ -67,6 +74,15 @@ public class ClientHandler implements Runnable {
         } catch (NameTakenException e) {
             send(Protocol.LOGIN_FAILED + Protocol.SEPARATOR + e.getMessage());
             return false;
+        }
+    }
+
+    private void handle(String line) throws ProtocolException {
+        List<String> parts = Protocol.split(line, 3);
+        if (parts.get(0).equals(Protocol.MESSAGE) && parts.size() == 3) {
+            server.forward(this, parts.get(1), parts.get(2));
+        } else {
+            throw new ProtocolException("Ungültige Zeile: " + line);
         }
     }
 }

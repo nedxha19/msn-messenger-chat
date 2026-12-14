@@ -2,6 +2,8 @@ package msnchat.server;
 
 import msnchat.common.Protocol;
 import msnchat.common.SystemMessage;
+import msnchat.common.TextMessage;
+
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -48,6 +50,20 @@ public class ChatServer {
             log.write(new SystemMessage(handler.getName() + " hat sich abgemeldet").toString());
         }
     }
+    void forward(ClientHandler sender, String receiverName, String text) {
+        ClientHandler receiver = find(receiverName);
+        if (receiver == null) {
+            sender.send(new SystemMessage(receiverName + " ist nicht online").toProtocolLine());
+            return;
+        }
+        TextMessage message = new TextMessage(sender.getName(), receiverName, text);
+        log.write(message.toString());
+        receiver.send(message.toProtocolLine());
+        if (receiver != sender) {
+            sender.send(message.toProtocolLine());
+        }
+    }
+
 
     private ClientHandler find(String name) {
         for (ClientHandler client : clients) {

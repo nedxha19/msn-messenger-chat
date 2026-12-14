@@ -69,9 +69,12 @@ public class ClientHandler implements Runnable {
         }
         List<String> parts = Protocol.split(line, 2);
         try {
+            if (!parts.get(0).equals(Protocol.LOGIN) || parts.size() != 2) {
+                throw new ProtocolException("Ungültiger Login: " + line);
+            }
             server.login(this, parts.get(1));
             return true;
-        } catch (NameTakenException e) {
+        } catch (ProtocolException | NameTakenException e) {
             send(Protocol.LOGIN_FAILED + Protocol.SEPARATOR + e.getMessage());
             return false;
         }

@@ -28,6 +28,8 @@ public class ChatView extends BorderPane {
         this.client = client;
         usersView.setItems(users);
         messagesView.setItems(messages);
+        messageField.setPromptText("Nachricht");
+        messageField.setPrefWidth(500);
         sendButton.setOnAction(e -> send());
         messageField.setOnAction(e -> send());
         setLeft(usersView);

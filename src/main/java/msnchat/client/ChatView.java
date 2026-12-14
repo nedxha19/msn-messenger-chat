@@ -11,6 +11,9 @@ import javafx.scene.layout.HBox;
 import msnchat.common.Message;
 import msnchat.common.Protocol;
 import msnchat.common.ProtocolException;
+import javafx.geometry.Insets;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.util.List;
@@ -32,9 +35,14 @@ public class ChatView extends BorderPane {
         messageField.setPrefWidth(500);
         sendButton.setOnAction(e -> send());
         messageField.setOnAction(e -> send());
-        setLeft(usersView);
+        VBox usersBox = new VBox(10.0, new Label("Online"), usersView);
+        HBox inputBox = new HBox(10.0, messageField, sendButton);
+        setPadding(new Insets(10));
+        setLeft(usersBox);
         setCenter(messagesView);
-        setBottom(new HBox(messageField, sendButton));
+        setBottom(inputBox);
+        setMargin(usersBox, new Insets(0, 10, 0, 0));
+        setMargin(inputBox, new Insets(10, 0, 0, 0));
         startReceiving();
     }
 

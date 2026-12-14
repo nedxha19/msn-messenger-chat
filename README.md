@@ -9,9 +9,9 @@ Ein Chat für Mitarbeiter: Ein Server (Konsole) und mehrere JavaFX-Clients. Man 
 ## Meilensteine
 
 ### Must have
-- [ ] Login mit Namen (Enes)
-- [ ] Online-Liste (Keona)
-- [ ] Nachricht senden und empfangen (Nedit)
+- [x] Login mit Namen (Enes)
+- [x] Online-Liste (Keona)
+- [x] Nachricht senden und empfangen (Nedit)
 
 ### Should have
 - [ ] Systemnachrichten und Zeitstempel (Enes)

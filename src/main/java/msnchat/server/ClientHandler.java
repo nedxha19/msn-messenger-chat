@@ -69,7 +69,7 @@ public class ClientHandler implements Runnable {
         }
         List<String> parts = Protocol.split(line, 2);
         try {
-            if (!parts.get(0).equals(Protocol.LOGIN) || parts.size() != 2) {
+            if (!parts.get(0).equals(Protocol.LOGIN) || !isValidName(parts)) {
                 throw new ProtocolException("Ungültiger Login: " + line);
             }
             server.login(this, parts.get(1));
@@ -78,6 +78,10 @@ public class ClientHandler implements Runnable {
             send(Protocol.LOGIN_FAILED + Protocol.SEPARATOR + e.getMessage());
             return false;
         }
+    }
+
+    private boolean isValidName(List<String> parts) {
+        return parts.size() == 2 && !parts.get(1).isEmpty();
     }
 
     private void handle(String line) throws ProtocolException {

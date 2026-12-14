@@ -6,6 +6,7 @@ import javafx.scene.layout.VBox;
 import msnchat.common.Protocol;
 import java.io.IOException;
 import javafx.application.Platform;
+import javafx.geometry.Insets;
 
 public class LoginView extends VBox {
     private final ChatApplication application;
@@ -15,14 +16,20 @@ public class LoginView extends VBox {
     private final Label errorLabel = new Label();
 
     public LoginView(ChatApplication application) {
+        super(10.0);
         this.application = application;
+        setPadding(new Insets(20));
+        setPrefWidth(300);
+        nameField.setPromptText("Name");
+        hostField.setPromptText("Server");
         loginButton.setOnAction(e -> login());
-        getChildren().addAll(nameField, hostField, loginButton, errorLabel);
+        getChildren().addAll(new Label("MSN Messenger Chat"), nameField, hostField, loginButton, errorLabel);
     }
 
     private void login() {
         String name = nameField.getText();
         String host = hostField.getText();
+        errorLabel.setText("");
         Runnable runnable = () -> {
             try {
                 ChatClient client = new ChatClient(host);

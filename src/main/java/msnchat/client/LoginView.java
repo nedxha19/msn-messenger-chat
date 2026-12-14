@@ -50,7 +50,11 @@ public class LoginView extends VBox {
             application.showChat(client);
             return;
         }
-        errorLabel.setText(Protocol.split(answer, 2).get(1));
+        if (answer == null) {
+            errorLabel.setText("Der Server hat die Verbindung beendet");
+        } else {
+            errorLabel.setText(Protocol.split(answer, 2).get(1));
+        }
         client.close();
     }
 }

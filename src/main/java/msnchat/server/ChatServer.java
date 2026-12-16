@@ -41,13 +41,13 @@ public class ChatServer {
         clients.add(handler);
         handler.send(Protocol.LOGIN_OK);
         sendUserList();
-        log.write(new SystemMessage(name + " hat sich angemeldet").toString());
+        announce(name + " ist online");
     }
 
     void logout(ClientHandler handler) {
         if (clients.remove(handler)) {
             sendUserList();
-            log.write(new SystemMessage(handler.getName() + " hat sich abgemeldet").toString());
+            announce(handler.getName() + " ist offline");
         }
     }
     void forward(ClientHandler sender, String receiverName, String text) {
@@ -80,6 +80,12 @@ public class ChatServer {
             line += Protocol.SEPARATOR + client.getName();
         }
         broadcast(line);
+    }
+
+    private void announce(String text) {
+        SystemMessage message = new SystemMessage(text);
+        log.write(message.toString());
+        broadcast(message.toProtocolLine());
     }
 
     private void broadcast(String line) {

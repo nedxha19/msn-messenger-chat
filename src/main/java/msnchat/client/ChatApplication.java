@@ -12,7 +12,8 @@ public class ChatApplication extends Application {
         stage.setScene(new Scene(new LoginView(this)));
         stage.show();
     }
-    void showChat(ChatClient client) {
-        stage.setScene(new Scene(new ChatView(client), 700, 450));
+    void showChat(ChatClient client, String name) {
+        stage.setTitle("MSN Messenger Chat - " + name);
+        stage.setScene(new Scene(new ChatView(client, name), 700, 450));
     }
 }

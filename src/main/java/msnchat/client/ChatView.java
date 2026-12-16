@@ -20,6 +20,7 @@ import java.util.List;
 
 public class ChatView extends BorderPane {
     private final ChatClient client;
+    private final ChatHistory history;
     private final ObservableList<String> users = FXCollections.observableArrayList();
     private final ObservableList<String> messages = FXCollections.observableArrayList();
     private final ListView<String> usersView = new ListView<>();
@@ -27,8 +28,9 @@ public class ChatView extends BorderPane {
     private final TextField messageField = new TextField();
     private final Button sendButton = new Button("Senden");
 
-    public ChatView(ChatClient client) {
+    public ChatView(ChatClient client, String name) {
         this.client = client;
+        history = new ChatHistory(name);
         usersView.setItems(users);
         messagesView.setItems(messages);
         messageField.setPromptText("Nachricht");
@@ -43,6 +45,7 @@ public class ChatView extends BorderPane {
         setBottom(inputBox);
         setMargin(usersBox, new Insets(0, 10, 0, 0));
         setMargin(inputBox, new Insets(10, 0, 0, 0));
+         loadHistory();
         startReceiving();
     }
 
@@ -68,6 +71,11 @@ public class ChatView extends BorderPane {
         if (type.equals(Protocol.USERS)) {
             showUsers(line);
         } else {
+            showMessage(line);
+        }
+    }
+    private void loadHistory() {
+        for (String line : history.load()) {
             showMessage(line);
         }
     }

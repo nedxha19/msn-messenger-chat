@@ -41,7 +41,7 @@ public class ChatServer {
         clients.add(handler);
         handler.send(Protocol.LOGIN_OK);
         sendUserList();
-        log.write(new SystemMessage(name + " hat sich angemeldet").toString());
+        announce(name + " ist online");
     }
 
     void logout(ClientHandler handler) {

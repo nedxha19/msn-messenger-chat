@@ -72,6 +72,9 @@ public class ChatView extends BorderPane {
             showUsers(line);
         } else {
             showMessage(line);
+            if (type.equals(Protocol.MESSAGE)) {
+                history.save(line);
+            }
         }
     }
     private void loadHistory() {

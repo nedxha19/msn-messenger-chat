@@ -35,7 +35,7 @@ public class LoginView extends VBox {
                 ChatClient client = new ChatClient(host);
                 client.send(Protocol.LOGIN + Protocol.SEPARATOR + name);
                 String answer = client.readLine();
-                Platform.runLater(() -> handleAnswer(client, answer));
+                Platform.runLater(() -> handleAnswer(client, name, answer));
             } catch (IOException e) {
                 Platform.runLater(() -> errorLabel.setText("Server nicht erreichbar"));
             }
@@ -45,9 +45,9 @@ public class LoginView extends VBox {
         thread.start();
     }
 
-    private void handleAnswer(ChatClient client, String answer) {
+    private void handleAnswer(ChatClient client, String name, String answer) {
         if (Protocol.LOGIN_OK.equals(answer)) {
-            application.showChat(client);
+            application.showChat(client, name);
             return;
         }
         if (answer == null) {

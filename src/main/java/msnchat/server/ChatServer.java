@@ -47,7 +47,7 @@ public class ChatServer {
     void logout(ClientHandler handler) {
         if (clients.remove(handler)) {
             sendUserList();
-            log.write(new SystemMessage(handler.getName() + " hat sich abgemeldet").toString());
+            announce(handler.getName() + " ist offline");
         }
     }
     void forward(ClientHandler sender, String receiverName, String text) {

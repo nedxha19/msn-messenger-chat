@@ -82,6 +82,12 @@ public class ChatServer {
         broadcast(line);
     }
 
+    private void announce(String text) {
+        SystemMessage message = new SystemMessage(text);
+        log.write(message.toString());
+        broadcast(message.toProtocolLine());
+    }
+
     private void broadcast(String line) {
         for (ClientHandler client : new ArrayList<>(clients)) {
             client.send(line);

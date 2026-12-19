@@ -14,6 +14,7 @@ import msnchat.common.ProtocolException;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import java.util.ArrayList;
 
 import java.io.IOException;
 import java.util.List;
@@ -23,8 +24,10 @@ public class ChatView extends BorderPane {
     private final ChatHistory history;
     private final ObservableList<String> users = FXCollections.observableArrayList();
     private final ObservableList<String> messages = FXCollections.observableArrayList();
+    private final List<String> onlineNames = new ArrayList<>();
     private final ListView<String> usersView = new ListView<>();
     private final ListView<String> messagesView = new ListView<>();
+    private final TextField filterField = new TextField();
     private final TextField messageField = new TextField();
     private final Button sendButton = new Button("Senden");
 
@@ -33,11 +36,13 @@ public class ChatView extends BorderPane {
         history = new ChatHistory(name);
         usersView.setItems(users);
         messagesView.setItems(messages);
+        filterField.setPromptText("Suchen");
+        filterField.setOnAction(e -> showFilteredUsers());
         messageField.setPromptText("Nachricht");
         messageField.setPrefWidth(500);
         sendButton.setOnAction(e -> send());
         messageField.setOnAction(e -> send());
-        VBox usersBox = new VBox(10.0, new Label("Online"), usersView);
+        VBox usersBox = new VBox(10.0, new Label("Online"), filterField, usersView);
         HBox inputBox = new HBox(10.0, messageField, sendButton);
         setPadding(new Insets(10));
         setLeft(usersBox);
@@ -106,11 +111,22 @@ public class ChatView extends BorderPane {
     }
 
     private void showUsers(String line) {
-        String selected = usersView.getSelectionModel().getSelectedItem();
         List<String> parts = Protocol.split(line, Protocol.NO_LIMIT);
-        users.clear();
+        onlineNames.clear();
         for (int i = 1; i < parts.size(); i++) {
-            users.add(parts.get(i));
+            onlineNames.add(parts.get(i));
+        }
+        showFilteredUsers();
+    }
+
+    private void showFilteredUsers() {
+        String selected = usersView.getSelectionModel().getSelectedItem();
+        String filter = filterField.getText().toLowerCase();
+        users.clear();
+        for (String name : onlineNames) {
+            if (name.toLowerCase().indexOf(filter) >= 0) {
+                users.add(name);
+            }
         }
         usersView.getSelectionModel().select(selected);
     }

@@ -37,6 +37,7 @@ public class ChatView extends BorderPane {
         usersView.setItems(users);
         messagesView.setItems(messages);
         filterField.setPromptText("Suchen");
+        filterField.setOnAction(e -> showFilteredUsers());
         messageField.setPromptText("Nachricht");
         messageField.setPrefWidth(500);
         sendButton.setOnAction(e -> send());

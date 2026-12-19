@@ -25,6 +25,7 @@ public class ChatView extends BorderPane {
     private final ObservableList<String> messages = FXCollections.observableArrayList();
     private final ListView<String> usersView = new ListView<>();
     private final ListView<String> messagesView = new ListView<>();
+    private final TextField filterField = new TextField();
     private final TextField messageField = new TextField();
     private final Button sendButton = new Button("Senden");
 
@@ -33,11 +34,12 @@ public class ChatView extends BorderPane {
         history = new ChatHistory(name);
         usersView.setItems(users);
         messagesView.setItems(messages);
+        filterField.setPromptText("Suchen");
         messageField.setPromptText("Nachricht");
         messageField.setPrefWidth(500);
         sendButton.setOnAction(e -> send());
         messageField.setOnAction(e -> send());
-        VBox usersBox = new VBox(10.0, new Label("Online"), usersView);
+        VBox usersBox = new VBox(10.0, new Label("Online"), filterField, usersView);
         HBox inputBox = new HBox(10.0, messageField, sendButton);
         setPadding(new Insets(10));
         setLeft(usersBox);

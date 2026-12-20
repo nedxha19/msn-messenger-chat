@@ -26,6 +26,9 @@ public class ChatHistory {
 
     public List<String> load() {
         List<String> lines = new ArrayList<>();
+        if (!file.isFile()) {
+            return lines;
+        }
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
             while ((line = reader.readLine()) != null) {

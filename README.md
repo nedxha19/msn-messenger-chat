@@ -28,6 +28,27 @@ Ein Chat für Mitarbeiter: Ein Server (Konsole) und mehrere JavaFX-Clients. Man 
 - [ ] Nachrichten bearbeiten und löschen (Keona), nicht umgesetzt
 - [ ] Dateien senden (Nedit), nicht umgesetzt
 
+## Server
+
+Voraussetzung: JDK 21 oder neuer und Maven.
+
+1. Die Klasse `msnchat.server.ChatServer` ausführen (in IntelliJ das grüne Dreieck neben `main`).
+2. Im Run-Fenster steht `Server started at 4711`. Der Server wartet jetzt auf Clients an Port 4711.
+3. Beenden mit dem roten Quadrat in IntelliJ.
+4. Läuft schon ein Server auf Port 4711, steht `Server could not be started at 4711`.
+
+## Client
+
+1. Zuerst den Server starten.
+2. Die Klasse `msnchat.client.Launcher` ausführen. Für mehrere Personen mehrfach starten (in IntelliJ: Run → Edit Configurations → **Modify options → Allow multiple instances**).
+3. Einen Namen eingeben, im Feld **Server** steht `localhost`, auf **Anmelden** klicken.
+4. Ist der Name schon vergeben, steht darunter eine Meldung. Ist der Server nicht gestartet, steht dort `Server nicht erreichbar`.
+
+## Dateien
+
+- `server.log`: Der Server schreibt Start, Login, Logout und Nachrichten hinein. Die Datei entsteht beim ersten Start im Projektordner.
+- `history_NAME.csv`: Der Client speichert den Chatverlauf der Person NAME, eine Zeile pro Nachricht. Beim nächsten Login wird die Datei geladen.
+
 ## Aufbau
 
 - `msnchat.common`: Protokoll und Nachrichtenklassen

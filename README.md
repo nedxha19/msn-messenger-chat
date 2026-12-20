@@ -14,9 +14,9 @@ Ein Chat für Mitarbeiter: Ein Server (Konsole) und mehrere JavaFX-Clients. Man 
 - [x] Nachricht senden und empfangen (Nedit)
 
 ### Should have
-- [ ] Systemnachrichten und Zeitstempel (Enes)
-- [ ] Online-Liste filtern (Keona)
-- [ ] Verlauf als CSV (Nedit)
+- [x] Systemnachrichten und Zeitstempel (Enes)
+- [x] Online-Liste filtern (Keona)
+- [x] Verlauf als CSV (Nedit)
 
 ### Nice to have
 - [ ] Chaträume (Enes), nicht umgesetzt

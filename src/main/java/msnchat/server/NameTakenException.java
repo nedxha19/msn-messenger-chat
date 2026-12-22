@@ -1,7 +1,7 @@
 package msnchat.server;
 
-public class NameTakenException extends Exception {
-    public NameTakenException(String name) {
+class NameTakenException extends Exception {
+    NameTakenException(String name) {
         super("Der Name " + name + " ist schon vergeben");
     }
 }

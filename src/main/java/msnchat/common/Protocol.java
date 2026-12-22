@@ -13,6 +13,9 @@ public class Protocol {
     public static final String USERS = "USERS";
     public static final String MESSAGE = "MSG";
     public static final String SYSTEM = "SYS";
+    public static final String STATUS = "STATUS";
+    public static final String STATUS_AVAILABLE = "verfügbar";
+    public static final String STATUS_BUSY = "beschäftigt";
 
     private Protocol() {
 

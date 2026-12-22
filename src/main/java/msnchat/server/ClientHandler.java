@@ -12,7 +12,7 @@ import java.io.OutputStreamWriter;
 import java.net.Socket;
 import java.util.List;
 
-public class ClientHandler implements Runnable {
+class ClientHandler implements Runnable {
     private final Socket socket;
     private final ChatServer server;
     private BufferedWriter out;

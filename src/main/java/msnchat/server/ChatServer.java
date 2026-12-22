@@ -33,7 +33,7 @@ public class ChatServer {
         }
     }
 
-    void login(ClientHandler handler, String name) throws NameTakenException {
+    synchronized void login(ClientHandler handler, String name) throws NameTakenException {
         if (find(name) != null) {
             throw new NameTakenException(name);
         }
@@ -44,13 +44,13 @@ public class ChatServer {
         announce(name + " ist online");
     }
 
-    void logout(ClientHandler handler) {
+    synchronized void logout(ClientHandler handler) {
         if (clients.remove(handler)) {
             sendUserList();
             announce(handler.getName() + " ist offline");
         }
     }
-    void forward(ClientHandler sender, String receiverName, String text) {
+    synchronized void forward(ClientHandler sender, String receiverName, String text) {
         ClientHandler receiver = find(receiverName);
         if (receiver == null) {
             sender.send(new SystemMessage(receiverName + " ist nicht online").toProtocolLine());

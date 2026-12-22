@@ -31,7 +31,7 @@ public class ClientHandler implements Runnable {
         this.name = name;
     }
 
-    void send(String line) {
+    synchronized void send(String line) {
         try {
             out.write(line + "\n");
             out.flush();

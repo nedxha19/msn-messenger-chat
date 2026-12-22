@@ -25,7 +25,6 @@ public class ChatServer {
             log.write(new SystemMessage("Server gestartet auf Port " + Protocol.PORT).toString());
             while (true) {
                 Socket socket = serverSocket.accept();
-                System.out.println("Client connected");
                 new Thread(new ClientHandler(socket, this)).start();
             }
         } catch (IOException e) {

@@ -54,3 +54,29 @@ Voraussetzung: JDK 21 oder neuer und Maven.
 - `msnchat.common`: Protokoll und Nachrichtenklassen
 - `msnchat.server`: Server mit einem Thread pro Client
 - `msnchat.client`: Fenster und Verbindung
+
+## Klassen
+
+**msnchat.common** (für Server und Client)
+
+- `Message`: abstrakte Oberklasse aller Nachrichten
+- `TextMessage`: Nachricht von einer Person an eine andere
+- `SystemMessage`: Nachricht des Systems, zum Beispiel "anna ist online"
+- `Protocol`: Port, Befehlsnamen und das Zerlegen einer Zeile
+- `ProtocolException`: Fehler bei einer ungültigen Zeile
+
+**msnchat.server**
+
+- `ChatServer`: nimmt Verbindungen an und verwaltet die angemeldeten Personen
+- `ClientHandler`: ein Thread pro Client
+- `ServerLog`: schreibt `server.log`
+- `NameTakenException`: der Name ist schon vergeben
+
+**msnchat.client**
+
+- `Launcher`: Startklasse mit `main`
+- `ChatApplication`: JavaFX-Anwendung, zeigt zuerst die Anmeldung, dann den Chat
+- `LoginView`: Anmeldefenster
+- `ChatView`: Chatfenster
+- `ChatClient`: Verbindung zum Server
+- `ChatHistory`: Verlauf als CSV-Datei

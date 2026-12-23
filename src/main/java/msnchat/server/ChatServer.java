@@ -85,6 +85,9 @@ public class ChatServer {
             line += Protocol.SEPARATOR + client.getName();
         }
         broadcast(line);
+        for (ClientHandler client : new ArrayList<>(clients)) {
+            broadcast(statusLine(client));
+        }
     }
 
     private String statusLine(ClientHandler client) {

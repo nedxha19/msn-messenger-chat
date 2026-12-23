@@ -17,6 +17,7 @@ class ClientHandler implements Runnable {
     private final ChatServer server;
     private BufferedWriter out;
     private String name;
+    private String status = Protocol.STATUS_AVAILABLE;
 
     ClientHandler(Socket socket, ChatServer server) {
         this.socket = socket;
@@ -29,6 +30,14 @@ class ClientHandler implements Runnable {
 
     void setName(String name) {
         this.name = name;
+    }
+
+    String getStatus() {
+        return status;
+    }
+
+    void setStatus(String status) {
+        this.status = status;
     }
 
     synchronized void send(String line) {

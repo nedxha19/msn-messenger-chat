@@ -49,6 +49,12 @@ public class ChatServer {
             announce(handler.getName() + " ist offline");
         }
     }
+
+    synchronized void changeStatus(ClientHandler handler, String status) {
+        handler.setStatus(status);
+        broadcast(statusLine(handler));
+    }
+
     synchronized void forward(ClientHandler sender, String receiverName, String text) {
         ClientHandler receiver = find(receiverName);
         if (receiver == null) {
@@ -79,6 +85,10 @@ public class ChatServer {
             line += Protocol.SEPARATOR + client.getName();
         }
         broadcast(line);
+    }
+
+    private String statusLine(ClientHandler client) {
+        return Protocol.STATUS + Protocol.SEPARATOR + client.getName() + Protocol.SEPARATOR + client.getStatus();
     }
 
     private void announce(String text) {

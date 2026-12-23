@@ -17,6 +17,7 @@ class ClientHandler implements Runnable {
     private final ChatServer server;
     private BufferedWriter out;
     private String name;
+    private String status = Protocol.STATUS_AVAILABLE;
 
     ClientHandler(Socket socket, ChatServer server) {
         this.socket = socket;
@@ -29,6 +30,14 @@ class ClientHandler implements Runnable {
 
     void setName(String name) {
         this.name = name;
+    }
+
+    String getStatus() {
+        return status;
+    }
+
+    void setStatus(String status) {
+        this.status = status;
     }
 
     synchronized void send(String line) {
@@ -86,8 +95,11 @@ class ClientHandler implements Runnable {
 
     private void handle(String line) throws ProtocolException {
         List<String> parts = Protocol.split(line, 3);
-        if (parts.get(0).equals(Protocol.MESSAGE) && parts.size() == 3) {
+        String type = parts.get(0);
+        if (type.equals(Protocol.MESSAGE) && parts.size() == 3) {
             server.forward(this, parts.get(1), parts.get(2));
+        } else if (type.equals(Protocol.STATUS) && parts.size() == 2) {
+            server.changeStatus(this, parts.get(1));
         } else {
             throw new ProtocolException("Ungültige Zeile: " + line);
         }

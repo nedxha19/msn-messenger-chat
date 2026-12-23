@@ -7,23 +7,23 @@ import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.Socket;
 
-public class ChatClient {
+class ChatClient {
     private final Socket socket;
     private final BufferedReader in;
     private final BufferedWriter out;
-    public ChatClient(String host) throws IOException {
+    ChatClient(String host) throws IOException {
         socket = new Socket(host, Protocol.PORT);
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         out = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream()));
     }
-    public void send(String line) throws IOException {
+    void send(String line) throws IOException {
         out.write(line + "\n");
         out.flush();
     }
-    public String readLine() throws IOException {
+    String readLine() throws IOException {
         return in.readLine();
     }
-    public void close() {
+    void close() {
         try {
             socket.close();
         } catch (IOException e) {

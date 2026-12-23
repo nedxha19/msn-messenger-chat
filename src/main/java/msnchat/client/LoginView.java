@@ -8,14 +8,14 @@ import java.io.IOException;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 
-public class LoginView extends VBox {
+class LoginView extends VBox {
     private final ChatApplication application;
     private final TextField nameField = new TextField();
     private final TextField hostField = new TextField("localhost");
     private final Button loginButton = new Button("Anmelden");
     private final Label errorLabel = new Label();
 
-    public LoginView(ChatApplication application) {
+    LoginView(ChatApplication application) {
         super(10.0);
         this.application = application;
         setPadding(new Insets(20));

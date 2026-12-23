@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.io.IOException;
 import java.util.List;
 
-public class ChatView extends BorderPane {
+class ChatView extends BorderPane {
     private final ChatClient client;
     private final ChatHistory history;
     private final ObservableList<String> users = FXCollections.observableArrayList();
@@ -31,7 +31,7 @@ public class ChatView extends BorderPane {
     private final TextField messageField = new TextField();
     private final Button sendButton = new Button("Senden");
 
-    public ChatView(ChatClient client, String name) {
+    ChatView(ChatClient client, String name) {
         this.client = client;
         history = new ChatHistory(name);
         usersView.setItems(users);

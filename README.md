@@ -49,6 +49,22 @@ Voraussetzung: JDK 21 oder neuer und Maven.
 - `server.log`: Der Server schreibt Start, Login, Logout und Nachrichten hinein. Die Datei entsteht beim ersten Start im Projektordner.
 - `history_NAME.csv`: Der Client speichert den Chatverlauf der Person NAME, eine Zeile pro Nachricht. Beim nächsten Login wird die Datei geladen.
 
+## Protokoll
+
+Der Client und der Server schicken sich Textzeilen. Die Teile einer Zeile sind mit `;` getrennt.
+
+| Zeile | Richtung | Bedeutung |
+|---|---|---|
+| `LOGIN;Name` | Client an Server | anmelden |
+| `LOGIN_OK` | Server an Client | Anmeldung angenommen |
+| `LOGIN_FAILED;Text` | Server an Client | Anmeldung abgelehnt, Text nennt den Grund |
+| `USERS;Name1;Name2` | Server an Client | alle, die online sind |
+| `MSG;Empfänger;Text` | Client an Server | Nachricht senden |
+| `MSG;Absender;Empfänger;Uhrzeit;Text` | Server an Client | Nachricht zustellen |
+| `SYS;Uhrzeit;Text` | Server an Client | Systemnachricht |
+| `STATUS;Status` | Client an Server | eigenen Status ändern |
+| `STATUS;Name;Status` | Server an Client | Status einer Person |
+
 ## Aufbau
 
 - `msnchat.common`: Protokoll und Nachrichtenklassen

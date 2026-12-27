@@ -33,6 +33,7 @@ class ChatView extends BorderPane {
     private final TextField filterField = new TextField();
     private final TextField messageField = new TextField();
     private final Button sendButton = new Button("Senden");
+    private final Button statusButton = new Button(Protocol.STATUS_AVAILABLE);
 
     ChatView(ChatClient client, String name) {
         this.client = client;
@@ -43,10 +44,10 @@ class ChatView extends BorderPane {
         filterField.setOnAction(e -> showFilteredUsers());
         messageField.setPromptText("Nachricht");
         messageField.setPrefWidth(500);
+        statusButton.setOnAction(e -> changeStatus());
         sendButton.setOnAction(e -> send());
         messageField.setOnAction(e -> send());
-        VBox usersBox = new VBox(10.0, new Label("Online"), filterField, usersView);
-        HBox inputBox = new HBox(10.0, messageField, sendButton);
+        VBox usersBox = new VBox(10.0, new Label("Online"), filterField, usersView, statusButton);        HBox inputBox = new HBox(10.0, messageField, sendButton);
         setPadding(new Insets(10));
         setLeft(usersBox);
         setCenter(messagesView);
@@ -163,6 +164,15 @@ class ChatView extends BorderPane {
             if (nameOf(item).equals(name)) {
                 usersView.getSelectionModel().select(item);
             }
+        }
+    }
+    private void changeStatus() {
+        String status = Protocol.STATUS_AVAILABLE.equals(statusButton.getText()) ? Protocol.STATUS_BUSY : Protocol.STATUS_AVAILABLE;
+        try {
+            client.send(Protocol.STATUS + Protocol.SEPARATOR + status);
+            statusButton.setText(status);
+        } catch (IOException e) {
+            messages.add("Status konnte nicht gesendet werden");
         }
     }
 }

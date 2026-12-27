@@ -140,4 +140,21 @@ class ChatView extends BorderPane {
         }
         usersView.getSelectionModel().select(selected);
     }
+    private String nameOf(String item) {
+        return item.substring(0, item.indexOf(' '));
+    }
+    private String selectedName() {
+        String item = usersView.getSelectionModel().getSelectedItem();
+        if (item == null) {
+            return null;
+        }
+        return nameOf(item);
+    }
+    private void selectUser(String name) {
+        for (String item : users) {
+            if (nameOf(item).equals(name)) {
+                usersView.getSelectionModel().select(item);
+            }
+        }
+    }
 }

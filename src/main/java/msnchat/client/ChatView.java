@@ -18,6 +18,8 @@ import java.util.ArrayList;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 class ChatView extends BorderPane {
     private final ChatClient client;
@@ -25,6 +27,7 @@ class ChatView extends BorderPane {
     private final ObservableList<String> users = FXCollections.observableArrayList();
     private final ObservableList<String> messages = FXCollections.observableArrayList();
     private final List<String> onlineNames = new ArrayList<>();
+    private final Map<String, String> statuses = new HashMap<>();
     private final ListView<String> usersView = new ListView<>();
     private final ListView<String> messagesView = new ListView<>();
     private final TextField filterField = new TextField();
@@ -75,6 +78,8 @@ class ChatView extends BorderPane {
         String type = Protocol.split(line, 2).get(0);
         if (type.equals(Protocol.USERS)) {
             showUsers(line);
+        } else if (type.equals(Protocol.STATUS)) {
+            showStatus(line);
         } else {
             showMessage(line);
             if (type.equals(Protocol.MESSAGE)) {
@@ -116,6 +121,11 @@ class ChatView extends BorderPane {
         for (int i = 1; i < parts.size(); i++) {
             onlineNames.add(parts.get(i));
         }
+        showFilteredUsers();
+    }
+    private void showStatus(String line) {
+        List<String> parts = Protocol.split(line, 3);
+        statuses.put(parts.get(1), parts.get(2));
         showFilteredUsers();
     }
 

@@ -18,6 +18,8 @@ import java.util.ArrayList;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 class ChatView extends BorderPane {
     private final ChatClient client;
@@ -25,11 +27,13 @@ class ChatView extends BorderPane {
     private final ObservableList<String> users = FXCollections.observableArrayList();
     private final ObservableList<String> messages = FXCollections.observableArrayList();
     private final List<String> onlineNames = new ArrayList<>();
+    private final Map<String, String> statuses = new HashMap<>();
     private final ListView<String> usersView = new ListView<>();
     private final ListView<String> messagesView = new ListView<>();
     private final TextField filterField = new TextField();
     private final TextField messageField = new TextField();
     private final Button sendButton = new Button("Senden");
+    private final Button statusButton = new Button(Protocol.STATUS_AVAILABLE);
 
     ChatView(ChatClient client, String name) {
         this.client = client;
@@ -40,10 +44,10 @@ class ChatView extends BorderPane {
         filterField.setOnAction(e -> showFilteredUsers());
         messageField.setPromptText("Nachricht");
         messageField.setPrefWidth(500);
+        statusButton.setOnAction(e -> changeStatus());
         sendButton.setOnAction(e -> send());
         messageField.setOnAction(e -> send());
-        VBox usersBox = new VBox(10.0, new Label("Online"), filterField, usersView);
-        HBox inputBox = new HBox(10.0, messageField, sendButton);
+        VBox usersBox = new VBox(10.0, new Label("Online"), filterField, usersView, statusButton);        HBox inputBox = new HBox(10.0, messageField, sendButton);
         setPadding(new Insets(10));
         setLeft(usersBox);
         setCenter(messagesView);
@@ -75,6 +79,8 @@ class ChatView extends BorderPane {
         String type = Protocol.split(line, 2).get(0);
         if (type.equals(Protocol.USERS)) {
             showUsers(line);
+        } else if (type.equals(Protocol.STATUS)) {
+            showStatus(line);
         } else {
             showMessage(line);
             if (type.equals(Protocol.MESSAGE)) {
@@ -97,7 +103,7 @@ class ChatView extends BorderPane {
     }
 
     private void send() {
-        String receiver = usersView.getSelectionModel().getSelectedItem();
+        String receiver = selectedName();
         String text = messageField.getText();
         if (receiver == null || text.isEmpty()) {
             return;
@@ -118,16 +124,55 @@ class ChatView extends BorderPane {
         }
         showFilteredUsers();
     }
+    private void showStatus(String line) {
+        List<String> parts = Protocol.split(line, 3);
+        statuses.put(parts.get(1), parts.get(2));
+        showFilteredUsers();
+    }
 
     private void showFilteredUsers() {
-        String selected = usersView.getSelectionModel().getSelectedItem();
+        String selected = selectedName();
         String filter = filterField.getText().toLowerCase();
         users.clear();
         for (String name : onlineNames) {
             if (name.toLowerCase().indexOf(filter) >= 0) {
-                users.add(name);
+                users.add(name + " (" + statusOf(name) + ")");
             }
         }
-        usersView.getSelectionModel().select(selected);
+        selectUser(selected);
+    }
+    private String statusOf(String name) {
+        String status = statuses.get(name);
+        if (status == null) {
+            return Protocol.STATUS_AVAILABLE;
+        }
+        return status;
+    }
+
+    private String nameOf(String item) {
+        return item.substring(0, item.indexOf(' '));
+    }
+    private String selectedName() {
+        String item = usersView.getSelectionModel().getSelectedItem();
+        if (item == null) {
+            return null;
+        }
+        return nameOf(item);
+    }
+    private void selectUser(String name) {
+        for (String item : users) {
+            if (nameOf(item).equals(name)) {
+                usersView.getSelectionModel().select(item);
+            }
+        }
+    }
+    private void changeStatus() {
+        String status = Protocol.STATUS_AVAILABLE.equals(statusButton.getText()) ? Protocol.STATUS_BUSY : Protocol.STATUS_AVAILABLE;
+        try {
+            client.send(Protocol.STATUS + Protocol.SEPARATOR + status);
+            statusButton.setText(status);
+        } catch (IOException e) {
+            messages.add("Status konnte nicht gesendet werden");
+        }
     }
 }

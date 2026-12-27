@@ -102,7 +102,7 @@ class ChatView extends BorderPane {
     }
 
     private void send() {
-        String receiver = usersView.getSelectionModel().getSelectedItem();
+        String receiver = selectedName();
         String text = messageField.getText();
         if (receiver == null || text.isEmpty()) {
             return;
@@ -130,16 +130,24 @@ class ChatView extends BorderPane {
     }
 
     private void showFilteredUsers() {
-        String selected = usersView.getSelectionModel().getSelectedItem();
+        String selected = selectedName();
         String filter = filterField.getText().toLowerCase();
         users.clear();
         for (String name : onlineNames) {
             if (name.toLowerCase().indexOf(filter) >= 0) {
-                users.add(name);
+                users.add(name + " (" + statusOf(name) + ")");
             }
         }
-        usersView.getSelectionModel().select(selected);
+        selectUser(selected);
     }
+    private String statusOf(String name) {
+        String status = statuses.get(name);
+        if (status == null) {
+            return Protocol.STATUS_AVAILABLE;
+        }
+        return status;
+    }
+
     private String nameOf(String item) {
         return item.substring(0, item.indexOf(' '));
     }
